@@ -12,9 +12,8 @@
 ```
 web/
   server/        index.js(起動) app.js(createApp) db.js auth.js routes/*.js lib/*.js
-  public/        index.html css/ js/（js/lib/ は下記「unsloth担当」）
+  public/        index.html css/ js/
   test/          APIテスト（node:test）
-  unsloth/       unsloth担当モジュールの仕様・生成スクリプト
   .env.example  Dockerfile  README.md  package.json
 ```
 
@@ -135,20 +134,16 @@ IDは `crypto.randomUUID()`。日時はISO8601(UTC)。外部キー有効化、�
 - `#/settings` 表示名変更、ログアウト、退会
 - `terms.html` `privacy.html`（Web版用。保存する情報: Googleアカウントのメール・名前・アイコンURL、作成データ。iOS版のポリシーとは別ページ）
 
-## 7. unsloth担当モジュール
+## 7. 掲示板の表示用モジュール
 
-小さく独立した純粋関数だけをunslothのモデルに書かせる。仕様とテストはこちらで用意し、**テストに通った出力だけ採用**する。
+小さく独立した純粋関数。ブラウザ用ESモジュール（import なし）で、Nodeからもテストできる。
 
 | ファイル | export | 内容 |
 |---|---|---|
-| `public/js/lib/resbody.js` | `renderPostBody(text: string): string` | 本文を安全なHTMLに。全文をHTMLエスケープ → `>>N` `>>N-M` を `<a class="anchor" data-from="N" data-to="M" href="#rN">`（各レス要素は `id="rN"`） に → `http(s)://` URLを `<a href rel="noopener noreferrer nofollow" target="_blank">` に → 改行を `<br>` に。`javascript:` 等は絶対にリンク化しない |
+| `public/js/lib/resbody.js` | `renderPostBody(text: string): string` | 本文を安全なHTMLに。全文をHTMLエスケープ → `>>N` `>>N-M` を `<a class="anchor" data-from="N" data-to="M" href="#rN">` に（各レス要素は `id="rN"`） → `http(s)://` URLを `<a href rel="noopener noreferrer nofollow" target="_blank">` に → 改行を `<br>` に。`javascript:` 等は絶対にリンク化しない |
 | `public/js/lib/datefmt.js` | `formatResDate(iso: string): string` | ISO8601(UTC) を JST の `2026/12/11(金) 12:34:56.78` 形式に |
 
-- `unsloth/specs/*.md` に各モジュールの仕様、`unsloth/tests/*.test.mjs` に受け入れテスト（XSSケースを含む）。
-- `unsloth/generate.mjs`: `UNSLOTH_BASE_URL`(既定 `http://127.0.0.1:8888/v1`) の OpenAI互換 `/chat/completions` に仕様を送り、
-  返ったコードを一時ファイルに置いてテストし、通ったときだけ `public/js/lib/` に書き込む。`UNSLOTH_MODEL` 未指定なら `/models` の先頭を使う。
-- unsloth実行前でもアプリが動くよう、同じexportを持つ**最小の仮実装**（エスケープ＋改行のみ／単純な日付整形）を置き、
-  ファイル先頭に `// FALLBACK: unsloth未生成` と明記する。仮実装もXSSテストには通ること。
+テストは `test/` に置き、XSSケース（`<script>`、属性の引用符抜け、`javascript:` URL など）を必ず含める。
 
 ## 8. テストと完了条件
 
