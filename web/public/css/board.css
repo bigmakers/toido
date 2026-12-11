@@ -1,0 +1,92 @@
+/* 掲示板: classic 2ch look (light), only on board screens */
+.app.board-mode { background: #efefef; min-height: 100vh; }
+.content.content-board { max-width: none; padding: 0; }
+
+.board {
+  --b-font: "MS PGothic", "ＭＳ Ｐゴシック", "Mona", "IPAMonaPGothic", "IPA モナー Pゴシック", "Osaka", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  color-scheme: light;
+  position: relative;
+  background: #efefef;
+  color: #000;
+  font-family: var(--b-font);
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 12px 16px 80px;
+  min-height: calc(100vh - 110px);
+}
+.board a { color: #0000ff; }
+.board a:visited { color: #660099; }
+.board a:hover { color: #ff0000; }
+.board :focus-visible { outline: 2px solid #0000ff; outline-offset: 1px; border-radius: 0; }
+
+.b-header { margin-bottom: 8px; }
+.b-board-title { color: #ff0000; font-size: 1.4rem; font-weight: bold; margin: 4px 0; }
+.b-small { font-size: .8rem; color: #444; }
+.b-box {
+  background: #efefef; border: 1px solid #b0b0b0; padding: 10px 12px; margin: 12px 0;
+}
+.b-thread-list { list-style: none; margin: 0; padding: 0; }
+.b-thread-list li { padding: 2px 0; word-break: break-all; }
+.b-locked { color: #808080; font-size: .85rem; }
+.b-empty, .b-loading { color: #444; }
+
+.b-nav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: .9rem; margin-bottom: 4px; }
+.b-thread-title { color: #ff0000; font-size: 1.3rem; font-weight: normal; margin: 8px 0 12px; word-break: break-all; }
+
+.b-posts { margin: 0; }
+.b-post-head { margin: 12px 0 0; word-break: break-all; }
+.b-post-head:target, .b-flash { background: #ffff99; }
+.b-name { color: #008000; font-weight: bold; }
+.b-name.b-sage { color: #0000ff; text-decoration: underline; }
+.b-trip { font-weight: normal; }
+.b-mine { color: #808080; font-size: .8rem; }
+.b-post-body { margin: 2px 0 8px 2.2em; word-break: break-word; overflow-wrap: anywhere; }
+.b-post-body.b-deleted { color: #808080; }
+.b-post-body .anchor { color: #0000ff; }
+.b-del {
+  margin-left: 8px; font-size: .75rem; padding: 0 6px; cursor: pointer;
+  background: #f8f8f8; border: 1px solid #aaa; color: #444; border-radius: 2px; font-family: inherit;
+}
+.b-del:hover { color: #ff0000; border-color: #ff0000; }
+.b-status { min-height: 1.2em; margin: 6px 0; }
+.b-notice { color: #ff0000; font-weight: bold; margin: 6px 0; }
+.b-hr { border: 0; border-top: 1px solid #b0b0b0; margin: 16px 0; }
+
+.b-form { display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
+.b-form-title { font-size: 1rem; margin: 0 0 4px; }
+.b-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.b-row-top { align-items: flex-start; }
+.b-row > label { min-width: 4.5em; }
+.b-input, .b-textarea {
+  font-family: var(--b-font); font-size: 16px; color: #000;
+  background: #fff; border: 1px solid #7a7a7a; border-radius: 0; padding: 3px 5px;
+}
+.b-input { width: 14em; max-width: 100%; }
+.b-input-wide { width: 30em; }
+.b-textarea { width: 100%; max-width: 640px; min-height: 7em; resize: vertical; }
+.b-row-top .b-textarea { flex: 1 1 260px; }
+.b-sagebox { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; }
+.b-btn {
+  font-family: var(--b-font); font-size: .95rem; padding: 3px 14px; cursor: pointer;
+  background: linear-gradient(#fdfdfd, #dcdcdc); border: 1px solid #7a7a7a; border-radius: 3px; color: #000;
+}
+.b-btn:hover:not(:disabled) { background: linear-gradient(#ffffff, #e8e8e8); }
+.b-btn:disabled { color: #888; }
+.b-btn-small { font-size: .8rem; padding: 1px 8px; }
+
+.b-popup {
+  position: absolute; z-index: 40;
+  max-width: min(640px, calc(100% - 8px));
+  max-height: 50vh; overflow: auto;
+  background: #f5f5dc; border: 1px solid #808080; box-shadow: 2px 2px 6px rgba(0, 0, 0, .3);
+  padding: 4px 10px; font-size: .92rem;
+}
+.b-popup .b-post-head { margin-top: 4px; }
+.b-popup .b-post-body { margin-left: 1.2em; }
+
+@media (max-width: 640px) {
+  .board { padding: 10px 8px 80px; font-size: 15px; }
+  .b-post-body { margin-left: .8em; }
+  .b-input-wide { width: 100%; }
+  .b-row > label { min-width: 0; }
+}

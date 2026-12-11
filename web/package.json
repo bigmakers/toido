@@ -10,8 +10,7 @@
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
     "dev": "DEV_LOGIN=1 node --disable-warning=ExperimentalWarning --watch server/index.js",
-    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\" \"unsloth/tests/*.test.mjs\"",
-    "unsloth:gen": "node unsloth/generate.mjs"
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\""
   },
   "dependencies": {
     "express": "^4.21.2",
