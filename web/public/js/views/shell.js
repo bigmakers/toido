@@ -27,8 +27,13 @@ export async function createGroupFlow() {
   if (!name) return null;
   try {
     const res = await api.createWorkspace(name);
-    const ws = res.workspace || res;
+    let ws = (res && (res.workspace || res)) || {};
     await refreshMe();
+    if (!ws.id) {
+      // Response shape is not fixed by the spec; fall back to the refreshed list.
+      const cands = store.workspaces.filter((w) => w.kind === 'group' && w.name === name);
+      ws = cands[cands.length - 1] || ws;
+    }
     toast(`グループ「${ws.name || name}」を作成しました。`);
     if (ws.id) navigate(`/w/${ws.id}`);
     return ws;
@@ -47,6 +52,7 @@ function switcher(activeWid) {
       groups.map((w) => h('option', { value: w.id, selected: w.id === activeWid }, w.name))) : null,
     h('option', { value: '__new' }, '＋ グループを作成…'),
   );
+  if (activeWid) sel.value = activeWid;
   if (!activeWid) {
     sel.insertBefore(h('option', { value: '', selected: true, disabled: true }, 'ワークスペースを選択'), sel.firstChild);
   }
