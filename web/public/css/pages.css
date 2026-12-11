@@ -17,3 +17,4 @@ a:focus-visible { outline: 2px solid #C4B5FD; outline-offset: 2px; border-radius
 ul, ol { padding-left: 1.2em; }
 .back { margin-top: 56px; }
 .note { color: #A5A0C8; font-size: .9rem; }
+code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 4px; }

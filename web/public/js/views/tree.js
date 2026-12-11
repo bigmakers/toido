@@ -252,14 +252,16 @@ export function renderTree(container, wid) {
       type: 'button', role: 'menuitem', class: cls,
       on: { click: async () => { closeMenu(); await fn(); } },
     }, label);
+    const canAdd = allowedChildKinds(n.kind).length > 0;
     const items = [
+      canAdd ? item('下に追加', () => { ui.addingTo = n.id; ui.collapsed.delete(n.id); saveCollapsed(); setFocus(`add:${n.id}`); draw(); }) : null,
       item('詳細・メモ・日付', () => openDetail(wid, n.id, { onChange: draw })),
       item('名前を変更', () => startRename(n)),
       item(n.status === 'done' ? '未完了に戻す' : '完了にする', async () => { await toggleDone(wid, n); setFocus(`more:${n.id}`); draw(); }),
       item('問いは？（つなぎ替え）', () => openParentPicker(wid, n.id, { onChange: draw })),
       item('手放す', async () => { if (await dropNode(wid, n)) draw(); }),
       item('削除…', async () => { if (await deleteNodeConfirm(wid, n)) draw(); }, 'text-danger'),
-    ];
+    ].filter(Boolean);
     const el = h('div.menu', { role: 'menu', 'aria-label': `${n.title} の操作` }, items);
     el.addEventListener('keydown', (e) => {
       const list = [...el.querySelectorAll('.menu-item')];

@@ -27,7 +27,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: #05050A; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -221,7 +221,7 @@ input[type="checkbox"] { accent-color: var(--accent2); }
 }
 .avatar-lg, .member .avatar { width: 36px; height: 36px; }
 
-.tabs { border-bottom: 1px solid var(--line); background: rgba(10, 9, 16, .6); position: sticky; top: 57px; z-index: 19; }
+.tabs { border-bottom: 1px solid var(--line); background: rgba(12, 10, 19, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: sticky; top: 57px; z-index: 19; }
 .tabs-inner { display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
 .tabs-inner::-webkit-scrollbar { display: none; }
 .tab {
@@ -366,7 +366,7 @@ input[type="checkbox"] { accent-color: var(--accent2); }
 .review-item.is-focus > label { color: #FDE68A; font-weight: 700; }
 .review-crumbs { font-size: .78rem; width: 100%; padding-left: 28px; }
 .review-crumbs:empty { display: none; }
-.review-main { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.review-main { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; }
 .review-title { word-break: break-word; }
 .review-sub { font-size: .78rem; }
 .is-done .review-title { text-decoration: line-through; color: var(--muted); }
@@ -436,10 +436,13 @@ input[type="checkbox"] { accent-color: var(--accent2); }
   .user-name { display: none; }
   .user-chip { padding: 3px; max-width: none; }
   .tabs { top: 53px; }
+  .tabs-inner { padding: 0 4px; gap: 0; }
+  .tab { padding: 10px 9px; font-size: .86rem; }
   .content { padding: 14px 10px 96px; }
   .tree-children { margin-left: 8px; padding-left: 8px; }
-  .node-row { gap: 6px; padding: 6px 4px; flex-wrap: wrap; }
-  .node-main { flex-basis: calc(100% - 120px); }
+  .node-row { gap: 6px; padding: 6px 2px 6px 4px; }
+  /* on phones the row keeps only the ⋯ menu (it also has 下に追加 / 問いは？) */
+  .node-row .node-actions .icon-btn:not(.more-btn), .node-row .node-actions .toi-btn { display: none; }
   .toi-btn { padding: 2px 7px; }
   .kind { min-width: 0; padding: 1px 5px; }
   .grid-3 { grid-template-columns: 1fr 1fr; }

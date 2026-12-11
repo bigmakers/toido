@@ -1,0 +1,18 @@
+# /etc/systemd/system/toido.service
+[Unit]
+Description=TOIDO Web
+After=network.target
+
+[Service]
+User=toido
+WorkingDirectory=/opt/toido/web
+# .env は /opt/toido/web/.env に置く（server/index.js が自動で読み込む）
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

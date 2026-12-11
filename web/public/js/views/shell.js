@@ -13,7 +13,8 @@ function logo() {
 }
 
 function wsLabel(w) {
-  return w.kind === 'personal' ? `個人（${w.name || 'マイワークスペース'}）` : w.name;
+  if (w.kind !== 'personal') return w.name;
+  return !w.name || w.name === '個人' ? '個人' : `個人: ${w.name}`;
 }
 
 export async function createGroupFlow() {

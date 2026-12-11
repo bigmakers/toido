@@ -69,6 +69,7 @@ export function toast(message, kind = 'info') {
   if (!box || !message) return;
   const t = h('div.toast', { class: `toast-${kind}` }, String(message));
   box.appendChild(t);
+  while (box.children.length > 3) box.removeChild(box.firstChild);
   setTimeout(() => t.classList.add('show'), 10);
   setTimeout(() => {
     t.classList.remove('show');

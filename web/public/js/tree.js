@@ -103,9 +103,3 @@ export function validParents(nodesMap, kind, self) {
 export function pathText(nodesMap, node) {
   return [...ancestors(nodesMap, node), node].map((n) => n.title).join(' › ');
 }
-
-export function nextSort(siblings) {
-  let max = 0;
-  for (const s of siblings) if (s.sort != null && s.sort > max) max = s.sort;
-  return max + 1;
-}

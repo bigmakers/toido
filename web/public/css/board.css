@@ -90,3 +90,7 @@
   .b-input-wide { width: 100%; }
   .b-row > label { min-width: 0; }
 }
+
+/* keep the dark chrome solid above the light board */
+.app.board-mode .topbar, .app.board-mode .tabs { background: #14121C; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.b-date, .b-id { white-space: nowrap; }

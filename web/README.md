@@ -93,6 +93,38 @@ npm start
 systemd などのプロセスマネージャーで1プロセスだけ起動してください（レート制限はメモリ内のため、
 複数プロセスに分けると正しく効きません。SQLite も1プロセス前提です）。
 
+### VPS（Ubuntu系）に設置する手順の例
+
+`deploy/` に systemd と nginx の設定例があります。`YOUR_HOST` は公開ホスト名（独自ドメイン、またはVPS事業者が割り当てたホスト名）に読み替えてください。
+この手順は実機では未検証の例です。OSやディストリビューションに合わせて調整してください。
+
+```bash
+# 1. Node.js 22 と nginx, certbot を入れる（Node は NodeSource など 22.13 以上が入る方法で）
+sudo apt install -y nginx certbot python3-certbot-nginx git
+
+# 2. 専用ユーザーと配置
+sudo useradd -r -m -d /opt/toido -s /usr/sbin/nologin toido
+sudo -u toido git clone https://github.com/bigmakers/toido.git /opt/toido/src
+sudo ln -s /opt/toido/src/web /opt/toido/web
+cd /opt/toido/web && sudo -u toido npm ci --omit=dev
+
+# 3. 設定（.env）: NODE_ENV=production / GOOGLE_CLIENT_ID / SESSION_SECRET /
+#    BASE_URL=https://YOUR_HOST / TRUST_PROXY=1 / DEV_LOGIN は書かない
+sudo -u toido cp .env.example .env && sudo -u toido nano .env && sudo chmod 600 .env
+
+# 4. 常駐
+sudo cp deploy/toido.service /etc/systemd/system/ && sudo systemctl enable --now toido
+
+# 5. nginx と HTTPS
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/toido   # YOUR_HOST を書き換える
+sudo ln -s /etc/nginx/sites-available/toido /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d YOUR_HOST
+```
+
+最後に Google Cloud Console の OAuth クライアントで「承認済みの JavaScript 生成元」に `https://YOUR_HOST` を追加します。
+ファイアウォールは 80/443 だけ開け、3000 番は外に出さないでください。
+
 ### Docker
 
 ```sh
