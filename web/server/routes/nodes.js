@@ -1,11 +1,12 @@
 // /api/workspaces/:wid/nodes — 4層ツリー（論点/タスク/スケジュール/実行項目 + inbox）
 import express from 'express';
-import { badRequest, newId, notFound, nowIso } from '../lib/http.js';
+import { badRequest, conflict, newId, notFound, nowIso } from '../lib/http.js';
 import * as v from '../lib/validate.js';
 
 export const KINDS = ['inbox', 'issue', 'task', 'schedule', 'todo'];
 const RANK = { issue: 0, task: 1, schedule: 2, todo: 3 };
 export const MAX_FOCUS = 2;
+export const MAX_NODES = 5000; // ワークスペースあたりの項目数の上限（全件取得のため）
 const STATUSES = ['open', 'done', 'dropped'];
 
 const invalidParent = (msg = 'その親には接続できません。') => badRequest(msg, 'invalid_parent');
@@ -88,6 +89,9 @@ export function nodeRoutes(ctx) {
     const due = b.due_date === undefined ? null : v.date(b.due_date, '期日');
     const assignee = parseAssignee(ws, b.assignee_id) ?? null;
     checkParent(ws, null, kind, parentId);
+    if (db.prepare('SELECT COUNT(*) AS n FROM nodes WHERE workspace_id = ?').get(ws.id).n >= MAX_NODES) {
+      throw conflict('node_limit', `項目は1つのワークスペースにつき${MAX_NODES}件までです。完了・手放した項目を削除してください。`);
+    }
     const id = newId();
     const now = nowIso();
     db.prepare(`INSERT INTO nodes (id, workspace_id, parent_id, kind, title, note, status, start_date, end_date, due_date,

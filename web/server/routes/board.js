@@ -6,6 +6,7 @@ import { badRequest, conflict, forbidden, HttpError, newId, notFound, nowIso } f
 import * as v from '../lib/validate.js';
 
 export const MAX_POSTS = 1000;
+export const MAX_THREADS = 500; // グループあたりのスレッド数の上限
 export const DEFAULT_NAME = '名無しさん';
 export const DELETED_TEXT = 'あぼーん';
 
@@ -103,6 +104,9 @@ export function boardRoutes(ctx) {
     const b = v.body(req);
     const title = v.str(b.title, { min: 1, max: 100, label: 'スレタイ' });
     const input = parsePostInput(b);
+    if (db.prepare('SELECT COUNT(*) AS n FROM threads WHERE workspace_id = ?').get(ws.id).n >= MAX_THREADS) {
+      throw conflict('thread_limit', `スレッドは1グループにつき${MAX_THREADS}本までです。`);
+    }
     rateLimit(req);
     const id = newId();
     const thread = tx(db, () => {
